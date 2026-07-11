@@ -3,6 +3,9 @@ package com.example.buscador.api
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.widget.Toast
+import com.example.buscador.data.listaObjetivos
+import com.example.buscador.repository.GeofenceRepository
 import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofencingEvent
 
@@ -21,6 +24,10 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
     }
 
     private fun mostrarNotificacionPush(context: Context) {
-        // Aquí programas tu NotificationManager para lanzar el aviso visual/sonoro
+        Toast.makeText(context,"Has llegado al objetivo", Toast.LENGTH_SHORT).show()
+        GeofenceRepository.setHaLlegado(true)
+        if (listaObjetivos.size > GeofenceRepository.cambioObjetivo.value+1){
+            GeofenceRepository.setCambioObjetivo(GeofenceRepository.cambioObjetivo.value+1)
+        }
     }
 }
